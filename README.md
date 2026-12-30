@@ -1,7 +1,4 @@
-[tag download]:https://github.com/Jieli-Tech/Android-JL_OTA/tags
-[tag_badgen]:https://img.shields.io/github/v/tag/Jieli-Tech/Android-JL_OTA?style=plastic&logo=android&labelColor=ffffff&color=informational&label=Tag&logoColor=blue
-
-# Android-JL_OTA  [![tag][tag_badgen]][tag download]
+# Android-JL_OTA  [![tag](https://img.shields.io/github/v/tag/Jieli-Tech/Android-JL_OTA?style=plastic&logo=android&labelColor=ffffff&color=informational&label=Tag&logoColor=blue)](https://github.com/Jieli-Tech/Android-JL_OTA/tags)
 
 <div align="center">
 <strong>杰理OTA SDK(Android) - 专为杰理蓝牙类产品提供固件升级功能的集成SDK</strong><br />
