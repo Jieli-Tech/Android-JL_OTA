@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-path name="external_files" path="."/>
+    <!-- 外部存储不可用时升级文件/日志落到 filesDir（app_storage、logcat），
+         日志页的打开与分享必须能通过 FileProvider 授权到这些内部文件 -->
+    <files-path name="internal_files" path="."/>
+</paths>

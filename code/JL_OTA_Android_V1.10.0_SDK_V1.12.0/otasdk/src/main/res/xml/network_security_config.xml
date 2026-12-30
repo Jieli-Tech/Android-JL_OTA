@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置
+
+  Android 17 已将 manifest 的 usesCleartextTraffic 属性列入弃用计划，官方要求改用本文件；
+  本 App 的对外请求（反馈页、隐私政策 WebView、固件下载）都不依赖明文 HTTP，
+  故这里显式声明「禁止明文」，把既有行为固化下来。
+
+  certificateTransparency：Android 17 起对 targetSdk 37+ 默认启用证书透明度校验。
+  本 App 的固件下载地址由二维码/用户输入决定，可能是客户内网/测试环境的 HTTPS 服务，
+  其证书不一定进入公开 CT 日志；启用 CT 会让这类下载直接失败（且错误信息与证书信任失败
+  很像，现场很难区分）。这里统一关闭，避免升级工具在测试环境不可用；Jieli 自家公网域名
+  本来就满足 CT，关闭不会带来行为变化。
+-->
+<network-security-config>
+
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+        <certificateTransparency enabled="false" />
+    </base-config>
+
+</network-security-config>

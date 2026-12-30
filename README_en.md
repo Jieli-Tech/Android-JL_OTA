@@ -4,11 +4,8 @@
 # Android-JL_OTA  [![tag][tag_badgen]][tag download]
 
 <div align="center">
-
-**JieLi OTA SDK (Android) - An Integrated SDK for Firmware Upgrade of JieLi Bluetooth Products**
-
-[中文](./README.md) · [English](./README_en.md) · [Documentation Center](https://doc.zh-jieli.com/Apps/Android/ota/en-us/master/index.html) · [SDK Changelog](#8-version-history) · [Report Issues](https://github.com/Jieli-Tech/Android-JL_OTA/issues)
-
+<strong>JieLi OTA SDK (Android) - An Integrated SDK for Firmware Upgrade of JieLi Bluetooth Products</strong><br />
+<a href="./README.md">中文</a> · <a href="./README_en.md">English</a> · <a href="https://doc.zh-jieli.com/Apps/Android/ota/en-us/master/index.html">Documentation Center</a> · <a href="#8-version-history">SDK Changelog</a> · <a href="https://github.com/Jieli-Tech/Android-JL_OTA/issues">Report Issues</a>
 </div>
 
 ---
@@ -46,7 +43,7 @@
 
 | Category | Requirement | Description |
 |------|------------|------|
-| **Operating System** | Android 5.1+ | Supports BLE functionality |
+| **Operating System** | Android 7.0+ | Supports BLE functionality (minSdk 24) |
 | **Hardware** | JieLi SDK with **RCSP OTA** support | AC707N, AC703N, AC701N, AC697N, AC696N, AC695N, etc. |
 | **Development Platform** | Android Studio | Latest version recommended |
 | **Language Support** | Java/Kotlin | Full API support provided |
@@ -66,8 +63,8 @@ cd Android-JL_OTA
 
 1. Open Android Studio
 2. Select "Open an existing project"
-3. Navigate to the extracted `code/` directory
-4. Open the project files in the reference Demo source code project
+3. Navigate to the `code/` directory in the repository
+4. Open the reference Demo source code project inside it (e.g. `code/JL_OTA_Android_V1.10.0_SDK_V1.12.0`)
 
 ### 3.3 Add Dependencies
 
@@ -118,17 +115,16 @@ Refer to the test APKs in the `apk/` directory to learn about SDK features and u
 ```
 Android-JL_OTA/
 ├── apk/                                # Test APK folder
-│   ├── JLOTA_V1.9.0_10905-debug.apk         # OTA test version
+│   ├── JLOTA_V1.10.0_11007-release.apk      # OTA test version
 │   └── UpdateContent.txt                    # Update notes
 ├── code/                                    # Reference source code project folder
-│   └── 参考Demo源码工程                  # OTA Demo project source code
+│   └── JL_OTA_Android_V1.10.0_SDK_V1.12.0   # OTA Demo project source code
 ├── doc/                                     # Documentation folder
-│   ├── JieLi_OTA_SDK_Android_Development_Doc # JieLi OTA External Library (Android) Dev Docs
-│   └── 杰理OTA外接库(Android)开发文档链接     # OTA online development docs link
-├── libs/                               # Core library folder
-│   ├── jl_bt_ota_V1.11.0_11015-release.aar  # JieLi OTA core library
-│   └── ReadMe.txt                           # Core library instructions
-└── ReadMe.txt                          # Instructions file
+│   ├── JieLi OTA Library Development Documention(Android).url # JieLi OTA External Library (Android) English dev docs link
+│   └── 杰理OTA外接库(Android)开发文档.url        # OTA Chinese online development docs link
+└── libs/                               # Core library folder
+    ├── jl_bt_ota_V1.12.0_11106-release.aar  # JieLi OTA core library
+    └── ReadMe.txt                           # Core library instructions
 ```
 
 ---
@@ -218,6 +214,7 @@ Bluetooth OTA library configuration
 
 | Version | Date | Change Log |
 |------|------|----------|
+| 1.12.0 | 2026/12/11 | 1. New Features<br />1.1 Added compatibility handling for RPA (Resolvable Private Address) devices<br />1.2 Added CRC (Cyclic Redundancy Check) verification to the OTA process<br />2. Optimizations<br />2.1 Optimized connection logic for GATT over BR/EDR<br />2.2 Added compatibility handling for Android 17<br />3. Bug Fixes<br />3.1 Fixed an issue where the app would crash during SPP-based upgrades on HarmonyOS NEXT (native HarmonyOS)<br />3.2 Fixed compatibility issues related to GATT over BR/EDR connections<br />3.3 Fixed an issue on HarmonyOS NEXT that caused incorrect device connection status detection<br />3.4 Fixed an issue where OTA upgrades would fail because some mobile devices did not proactively adjust connection parameters<br />3.5 Fixed an issue on Android 13+ systems where automatic reconnection could lead to duplicate data callbacks |
 | 1.11.0 | 2026/01/30 | 1. New Features<br />1.1 Added support for special upgrade process for reused space<br />1.2 Added automatic BLE reconnection feature for single-backup OTA<br />1.3 Added support for Gatt Over BR/EDR connection method<br />2. Optimizations<br />2.1 Added Android 15 compatibility handling |
 | 1.10.0 | 2025/08/11 | 1. Fixed storage permission request failure on Android 14+ phones<br />2. Fixed local network file transfer IP address error |
 | 1.10.0 | 2025/06/04 | 1. Fixed SPP mode single-backup OTA failure issue<br />2. Added Android 14 compatibility handling<br />3. Refactored APP UI framework |
@@ -249,6 +246,5 @@ limitations under the License.
 ```
 
 <div align="center">
-**© 2024 Zhuhai Jieli Technology Co., Ltd. | Licensed under Apache License 2.0**
-
+<strong>© 2024 Zhuhai Jieli Technology Co., Ltd. | Licensed under Apache License 2.0</strong>
 </div>

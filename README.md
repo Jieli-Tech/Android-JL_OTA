@@ -4,11 +4,8 @@
 # Android-JL_OTA  [![tag][tag_badgen]][tag download]
 
 <div align="center">
-
-**杰理OTA SDK(Android) - 专为杰理蓝牙类产品提供固件升级功能的集成SDK**
-
-[中文](./README.md) · [English](./README_en.md) · [文档中心](https://doc.zh-jieli.com/Apps/Android/ota/zh-cn/master/index.html) · [SDK 版本历史](#八版本历史) · [报告问题](https://github.com/Jieli-Tech/Android-JL_OTA/issues)
-
+<strong>杰理OTA SDK(Android) - 专为杰理蓝牙类产品提供固件升级功能的集成SDK</strong><br />
+<a href="./README.md">中文</a> · <a href="./README_en.md">English</a> · <a href="https://doc.zh-jieli.com/Apps/Android/ota/zh-cn/master/index.html">文档中心</a> · <a href="#八版本历史">SDK 版本历史</a> · <a href="https://github.com/Jieli-Tech/Android-JL_OTA/issues">报告问题</a>
 </div>
 
 ---
@@ -50,7 +47,7 @@
 
 | 类别 | 要求 | 说明 |
 |------|------------|-----------|
-| **操作系统** | Android 5.1+ | 支持BLE功能 |
+| **操作系统** | Android 7.0+ | 支持BLE功能（minSdk 24） |
 | **硬件要求** | 支持**RCSP OTA**功能的杰理SDK | AC707N、AC703N、AC701N、AC697N、AC696N、AC695N等 |
 | **开发平台** | Android Studio | 建议使用最新版本 |
 | **语言支持** | Java/Kotlin | 提供完整的API支持 |
@@ -75,8 +72,8 @@ cd Android-JL_OTA
 
 1. 打开 Android Studio
 2. 选择 "Open an existing project"
-3. 导航到解压后的 `code/` 目录
-4. 打开参考Demo源码工程中的项目文件
+3. 导航到仓库中的 `code/` 目录
+4. 打开其中的参考Demo源码工程（如 `code/JL_OTA_Android_V1.10.0_SDK_V1.12.0`）
 
 
 
@@ -137,17 +134,16 @@ dependencies {
 ```
 Android-JL_OTA/
 ├── apk/                                # 测试APK文件夹
-│   ├── JLOTA_V1.9.0_10905-debug.apk         # OTA测试版本
+│   ├── JLOTA_V1.10.0_11007-release.apk      # OTA测试版本
 │   └── UpdateContent.txt                    # 更新说明
 ├── code/                                    # 参考源码工程文件夹
-│   └── 参考Demo源码工程                  # OTA Demo项目源码
+│   └── JL_OTA_Android_V1.10.0_SDK_V1.12.0   # OTA Demo项目源码
 ├── doc/                                     # 开发文档文件夹
-│   ├── JieLi_OTA_SDK_Android_Development_Doc # 杰理OTA外接库(Android)开发文档
-│   └── 杰理OTA外接库(Android)开发文档链接        # OTA在线开发文档地址
-├── libs/                               # 核心库文件夹
-│   ├── jl_bt_ota_V1.11.0_11015-release.aar  # 杰理OTA核心库
-│   └── ReadMe.txt                           # 核心库说明文件
-└── ReadMe.txt                          # 说明文件
+│   ├── JieLi OTA Library Development Documention(Android).url # 杰理OTA外接库(Android)英文开发文档链接
+│   └── 杰理OTA外接库(Android)开发文档.url        # OTA中文在线开发文档地址
+└── libs/                               # 核心库文件夹
+    ├── jl_bt_ota_V1.12.0_11106-release.aar  # 杰理OTA核心库
+    └── ReadMe.txt                           # 核心库说明文件
 ```
 
 ---
@@ -253,6 +249,7 @@ otaManager.configure(bluetoothOption); //设置OTA参数
 
 | 版本 | 日期 | 修改记录 |
 |------|------|----------|
+| 1.12.0 | 2026/12/11 | 1. 新增功能<br />1.1 增加 RPA 设备的兼容处理<br />1.2 增加 OTA 流程 CRC 校验功能<br />2. 优化功能<br />2.1 优化 Gatt Over BR/EDR 的连接逻辑<br />2.2 增加 Android 17 的兼容处理<br />3. 修复问题<br />3.1 修复纯血鸿蒙系统 SPP 升级闪退问题<br />3.2 修复连接 Gatt Over BR/EDR 的兼容性问题<br />3.3 修复纯血鸿蒙系统导致设备连接状态误判问题<br />3.4 修复部分手机不主动调节连接参数会导致 OTA 升级失败的问题<br />3.5 修复 Android 13+ 系统自动回连会导致数据重复回调问题 |
 | 1.11.0 | 2026/01/30 | 1. 新增功能<br />1.1 增加复用空间特殊升级流程支持<br />1.2 增加单备份OTA自动回连BLE功能<br />1.3 增加Gatt Over BR/EDR连接方式支持<br />2. 优化功能<br />2.1 增加Android 15的兼容处理 |
 | 1.10.0 | 2025/08/11 | 1. 修复 Android 14+手机存储权限申请失败问题<br />2. 修复局域网文件传输 IP 地址错误的问题 |
 | 1.10.0 | 2025/06/04 | 1. 修复 SPP 方式单备份 OTA 失败问题<br />2. 增加Android 14的兼容处理<br />3. 重构APP的UI框架 |
@@ -286,8 +283,5 @@ limitations under the License.
 ```
 
 <div align="center">
-
-**© 2024 珠海市杰理科技股份有限公司 | Licensed under Apache License 2.0**
-
+<strong>© 2024 珠海市杰理科技股份有限公司 | Licensed under Apache License 2.0</strong>
 </div>
-
